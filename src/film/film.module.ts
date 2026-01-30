@@ -1,0 +1,13 @@
+import { Module } from '@nestjs/common';
+import { FilmService } from './film.service';
+import { FilmController } from './film.controller';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { Film } from '../entity/film.entity';
+import { Genre } from '../entity/genre.entity';
+
+@Module({
+  imports: [TypeOrmModule.forFeature([Film, Genre])],
+  controllers: [FilmController],
+  providers: [FilmService],
+})
+export class FilmModule {}
