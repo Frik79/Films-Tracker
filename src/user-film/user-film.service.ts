@@ -1,10 +1,10 @@
 import { Injectable, NotFoundException, ForbiddenException, ConflictException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { UserFilm } from '../entity/user-film.entity';
-import { Film } from '../entity/film.entity';
-import { AddFilmToUserDto } from '../dto/add-film-to-user.dto';
-import { UpdateUserFilmDto } from '../dto/update-user-film.dto';
+import { UserFilm } from './entities/user-film.entity';
+import { Film } from '../film/entities/film.entity';
+import { AddFilmToUserDto } from './dto/add-film-to-user.dto';
+import { UpdateUserFilmDto } from './dto/update-user-film.dto';
 
 @Injectable()
 export class UserFilmService {

@@ -1,6 +1,6 @@
 import {Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post} from '@nestjs/common';
 import { FilmService } from './film.service';
-import {CreateFilmDto} from "../dto/create-film.dto";
+import {CreateFilmDto} from "./dto/create-film.dto";
 
 @Controller('films')
 export class FilmController {

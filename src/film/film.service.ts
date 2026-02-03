@@ -1,9 +1,9 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, In } from 'typeorm';
-import { Film } from '../entity/film.entity';
-import { Genre } from '../entity/genre.entity';
-import { CreateFilmDto } from '../dto/create-film.dto';
+import { Film } from './entities/film.entity';
+import { Genre } from '../genre/entities/genre.entity';
+import { CreateFilmDto } from './dto/create-film.dto';
 
 @Injectable()
 export class FilmService {

@@ -12,8 +12,8 @@ import {
 } from '@nestjs/common';
 import { UserFilmService } from './user-film.service';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
-import { AddFilmToUserDto } from '../dto/add-film-to-user.dto';
-import { UpdateUserFilmDto } from '../dto/update-user-film.dto';
+import { AddFilmToUserDto } from './dto/add-film-to-user.dto';
+import { UpdateUserFilmDto } from './dto/update-user-film.dto';
 
 @Controller('user-films')
 @UseGuards(JwtAuthGuard)

@@ -1,5 +1,5 @@
 import {Column, Entity, ManyToMany, PrimaryGeneratedColumn} from "typeorm";
-import {Film} from "./film.entity";
+import {Film} from "../../film/entities/film.entity";
 
 @Entity('genres')
 export class Genre {

@@ -1,6 +1,6 @@
 import {Column, Entity, JoinTable, ManyToMany, OneToMany, PrimaryGeneratedColumn} from "typeorm";
-import {UserFilm} from "./user-film.entity";
-import {Genre} from "./genre.entity";
+import {UserFilm} from "../../user-film/entities/user-film.entity";
+import {Genre} from "../../genre/entities/genre.entity";
 
 @Entity('films')
 export class Film {

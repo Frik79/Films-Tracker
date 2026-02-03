@@ -1,5 +1,5 @@
 import {Column, Entity, PrimaryGeneratedColumn, OneToMany} from "typeorm";
-import {UserFilm} from "./user-film.entity";
+import {UserFilm} from "../../user-film/entities/user-film.entity";
 
 @Entity('users')
 export class User {

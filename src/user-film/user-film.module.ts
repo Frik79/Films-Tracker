@@ -2,8 +2,8 @@ import { Module } from '@nestjs/common';
 import { UserFilmService } from './user-film.service';
 import { UserFilmController } from './user-film.controller';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { UserFilm } from '../entity/user-film.entity';
-import { Film } from '../entity/film.entity';
+import { UserFilm } from './entities/user-film.entity';
+import { Film } from '../film/entities/film.entity';
 
 @Module({
   imports: [TypeOrmModule.forFeature([UserFilm, Film])],

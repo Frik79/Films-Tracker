@@ -1,6 +1,6 @@
 import { Body, Controller, Delete, Get, Param, ParseIntPipe, Post } from '@nestjs/common';
 import { GenreService } from './genre.service';
-import { CreateGenreDto } from '../dto/create-genre.dto';
+import { CreateGenreDto } from './dto/create-genre.dto';
 
 @Controller('genres')
 export class GenreController {

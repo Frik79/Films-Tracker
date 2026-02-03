@@ -7,8 +7,8 @@ import {
     PrimaryGeneratedColumn,
     UpdateDateColumn
 } from "typeorm";
-import {User} from "./user.entity";
-import {Film} from "./film.entity";
+import {User} from "../../user/entities/user.entity";
+import {Film} from "../../film/entities/film.entity";
 
 @Entity('user_films')
 export class UserFilm {
