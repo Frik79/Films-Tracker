@@ -3,12 +3,13 @@ import {InjectRepository} from "@nestjs/typeorm";
 import {Repository} from "typeorm";
 import {JwtService} from "@nestjs/jwt";
 import {User} from "../user/entities/user.entity";
+import { AuthResponseDto } from './dto/auth-response.dto';
 
 @Injectable()
 export class AuthService {
     constructor(@InjectRepository(User) private usersRepo: Repository<User>, private jwtService: JwtService) {}
 
-    async googleLogin(googleUser: { googleId: string; email: string; name: string }) {
+    async googleLogin(googleUser: { googleId: string; email: string; name: string }): Promise<AuthResponseDto> {
         let user = await this.usersRepo.findOne({
             where: { googleId: googleUser.googleId },
         });
@@ -26,7 +27,12 @@ export class AuthService {
 
         return {
             accessToken: this.jwtService.sign(payload),
-            user,
+            user: {
+                id: user.id,
+                email: user.email,
+                name: user.name,
+                googleId: user.googleId,
+            },
         };
     }
 }

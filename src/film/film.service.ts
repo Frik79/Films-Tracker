@@ -4,6 +4,8 @@ import { Repository, In } from 'typeorm';
 import { Film } from './entities/film.entity';
 import { Genre } from '../genre/entities/genre.entity';
 import { CreateFilmDto } from './dto/create-film.dto';
+import { FilmResponseDto } from './dto/film-response.dto';
+import { PaginatedResponseDto } from './dto/paginated-response.dto';
 
 @Injectable()
 export class FilmService {
@@ -14,19 +16,31 @@ export class FilmService {
         private readonly genreRepository: Repository<Genre>,
     ) {}
 
-    async getAllFilms() {
-        const films = await this.filmRepository.find({
+    async getAllFilms(page: number, limit: number): Promise<PaginatedResponseDto<FilmResponseDto>> {
+        const skip = (page - 1) * limit;
+
+        const [films, total] = await this.filmRepository.findAndCount({
             relations: ['genres'],
+            skip,
+            take: limit,
+            order: { id: 'DESC' },
         });
 
-        return films.map(film => ({
+        const items: FilmResponseDto[] = films.map(film => ({
             id: film.id,
             title: film.title,
-            genres: film.genres || [],
+            genres: film.genres?.map(g => ({ id: g.id, name: g.name })) || [],
         }));
+
+        return {
+            items,
+            total,
+            page,
+            limit,
+        };
     }
 
-    async createFilm(createFilmDto: CreateFilmDto) {
+    async createFilm(createFilmDto: CreateFilmDto): Promise<FilmResponseDto> {
         const { title, genreIds } = createFilmDto;
 
         const film = this.filmRepository.create({ title });
@@ -37,7 +51,7 @@ export class FilmService {
             });
 
             if (genres.length !== genreIds.length) {
-                throw new NotFoundException('Один или несколько жанров не найдены');
+                throw new NotFoundException('Один або кілька жанрів не знайдено');
             }
 
             film.genres = genres;
@@ -48,11 +62,11 @@ export class FilmService {
         return {
             id: savedFilm.id,
             title: savedFilm.title,
-            genres: savedFilm.genres || [],
+            genres: savedFilm.genres?.map(g => ({ id: g.id, name: g.name })) || [],
         };
     }
 
-    async getFilmById(id: number) {
+    async getFilmById(id: number): Promise<FilmResponseDto> {
         const film = await this.filmRepository.findOne({
             where: { id },
             relations: ['genres'],
@@ -65,11 +79,11 @@ export class FilmService {
         return {
             id: film.id,
             title: film.title,
-            genres: film.genres || [],
+            genres: film.genres?.map(g => ({ id: g.id, name: g.name })) || [],
         };
     }
 
-    async updateFilm(id: number, updateFilmDto: CreateFilmDto) {
+    async updateFilm(id: number, updateFilmDto: CreateFilmDto): Promise<FilmResponseDto> {
         const film = await this.filmRepository.findOne({
             where: { id },
             relations: ['genres'],
@@ -104,7 +118,7 @@ export class FilmService {
         return {
             id: savedFilm.id,
             title: savedFilm.title,
-            genres: savedFilm.genres || [],
+            genres: savedFilm.genres?.map(g => ({ id: g.id, name: g.name })) || [],
         };
     }
 
